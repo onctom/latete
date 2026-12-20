@@ -1,0 +1,44 @@
+# Build output
+/build/
+/out/
+/cmake-build-*/
+/CMakeUserPresets.json
+compile_commands.json
+
+# IDE and editor state
+/.vs/
+/.vscode/
+/.idea/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.xcworkspace
+xcuserdata/
+*.xcodeproj
+
+# JUCE artefacts
+/JUCE/
+juce_binarydata_*/
+JuceLibraryCode/
+*.jucer
+
+# Compiled objects and binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local preview / test output
+/latete-preview.png
