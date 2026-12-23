@@ -203,8 +203,13 @@ preview tool can render directly:
 ```bash
 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot.png 1.5
 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-hot.png 1.25 --hot
+./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-bright.png 1.25 --bright
 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-bypass.png 1.25 --bypass
+./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-pedalboard.png 1.5 --pedals --engaged
 ```
+
+`--pedals` opens the pedalboard overlay; add `--engaged` to switch all four
+pedals on.
 
 In a headless CI session without a window server, skip the screenshot step;
 the plug-in tests do not require one.

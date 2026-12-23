@@ -10,6 +10,7 @@
 /** Renders the complete editor to a PNG without opening a window.
 
     Usage: LaTetePreview [output.png] [scale] [--bypass] [--bright] [--hot]
+                         [--pedals] [--engaged]
 */
 int main (int argc, char* argv[])
 {
@@ -20,6 +21,8 @@ int main (int argc, char* argv[])
     auto showBypass = false;
     auto showBright = false;
     auto showHot = false;
+    auto showPedals = false;
+    auto engagePedals = false;
     auto positionalCount = 0;
 
     for (int i = 1; i < argc; ++i)
@@ -32,6 +35,10 @@ int main (int argc, char* argv[])
             showBright = true;
         else if (argument == "--hot")
             showHot = true;
+        else if (argument == "--pedals")
+            showPedals = true;
+        else if (argument == "--engaged")
+            engagePedals = true;
         else if (positionalCount == 0)
         {
             outputPath = argument;
@@ -82,6 +89,32 @@ int main (int argc, char* argv[])
 
     setParameter (latete::ParamID::bypass, showBypass ? 1.0f : 0.0f);
 
+    if (showPedals || engagePedals)
+    {
+        // Showcase the four-pedal board with a musical spread of knob
+        // positions; --engaged engages every pedal as well.
+        setParameter (latete::ParamID::compLevel, 5.8f);
+        setParameter (latete::ParamID::compSens, 6.4f);
+        setParameter (latete::ParamID::compAttack, 3.8f);
+        setParameter (latete::ParamID::driveGain, 6.4f);
+        setParameter (latete::ParamID::driveTone, 5.4f);
+        setParameter (latete::ParamID::driveLevel, 4.8f);
+        setParameter (latete::ParamID::modRate, 4.4f);
+        setParameter (latete::ParamID::modDepth, 6.2f);
+        setParameter (latete::ParamID::modMix, 5.5f);
+        setParameter (latete::ParamID::delayTime, 5.9f);
+        setParameter (latete::ParamID::delayReverb, 6.1f);
+        setParameter (latete::ParamID::delayMix, 5.2f);
+    }
+
+    if (engagePedals)
+    {
+        setParameter (latete::ParamID::compEnabled, 1.0f);
+        setParameter (latete::ParamID::driveEnabled, 1.0f);
+        setParameter (latete::ParamID::modEnabled, 1.0f);
+        setParameter (latete::ParamID::delayEnabled, 1.0f);
+    }
+
     std::unique_ptr<juce::AudioProcessorEditor> editor (processor.createEditor());
 
     if (editor == nullptr)
@@ -91,6 +124,18 @@ int main (int argc, char* argv[])
     }
 
     editor->setSize (latete::ui::layout::designWidth, latete::ui::layout::designHeight);
+
+    if (showPedals || engagePedals)
+    {
+        for (int i = 0; i < editor->getNumChildComponents(); ++i)
+        {
+            if (auto* panel = dynamic_cast<latete::ui::MainPanel*> (editor->getChildComponent (i)))
+            {
+                panel->setPedalboardOpen (true);
+                break;
+            }
+        }
+    }
 
     if (auto* messageManager = juce::MessageManager::getInstanceWithoutCreating())
         messageManager->runDispatchLoopUntil (80);

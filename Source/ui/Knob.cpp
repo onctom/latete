@@ -26,9 +26,11 @@ juce::Point<float> radialPoint (juce::Point<float> centre, float radius, float t
 //==============================================================================
 Knob::Knob (const juce::String& nameToShow,
             double defaultValue,
-            std::function<juce::String (float)> valueFormatter)
+            std::function<juce::String (float)> valueFormatter,
+            float visualScale)
     : displayName (nameToShow),
-      formatValue (std::move (valueFormatter))
+      formatValue (std::move (valueFormatter)),
+      drawScale (juce::jlimit (0.35f, 2.0f, visualScale))
 {
     setSliderStyle (juce::Slider::RotaryVerticalDrag);
     setTextBoxStyle (juce::Slider::NoTextBox, false, 0, 0);
@@ -81,6 +83,11 @@ void Knob::paint (juce::Graphics& g)
     const auto centre = bounds.getCentre();
     const auto proportion = juce::jlimit (0.0f, 1.0f, static_cast<float> (getValue() / 10.0));
     const auto hot = isMouseOverOrDragging();
+
+    juce::Graphics::ScopedSaveState scaled (g);
+
+    if (std::abs (drawScale - 1.0f) > 1.0e-6f)
+        g.addTransform (juce::AffineTransform::scale (drawScale, drawScale, centre.x, centre.y));
 
     drawTicks (g, centre, proportion, hot);
     drawBody (g, centre, hot);

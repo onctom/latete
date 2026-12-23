@@ -186,9 +186,11 @@ directly:
 
 ```powershell
 .\build\dev\LaTetePreview_artefacts\Debug\LaTetePreview.exe Docs\screenshot.png 1.5
+.\build\dev\LaTetePreview_artefacts\Debug\LaTetePreview.exe Docs\screenshot-pedalboard.png 1.5 --pedals --engaged
 ```
 
-Add `--bright`, `--bypass` or `--hot` for the alternate states.
+Add `--bright`, `--bypass` or `--hot` for the alternate amp states; `--pedals`
+opens the pedalboard overlay and `--engaged` switches all four pedals on.
 
 ## Troubleshooting
 

@@ -70,6 +70,7 @@ endif()
 #===============================================================================
 set(LATETE_SOURCES
     Source/Parameters.cpp
+    Source/dsp/Pedalboard.cpp
     Source/dsp/AmpEngine.cpp
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp
@@ -77,12 +78,15 @@ set(LATETE_SOURCES
     Source/ui/Knob.cpp
     Source/ui/ToggleSwitch.cpp
     Source/ui/Lamp.cpp
+    Source/ui/PedalboardPanel.cpp
+    Source/ui/PedalboardButton.cpp
     Source/ui/MainPanel.cpp)
 
 set(LATETE_HEADERS
     Source/Parameters.h
     Source/Version.h
     Source/dsp/Biquad.h
+    Source/dsp/Pedalboard.h
     Source/dsp/AmpEngine.h
     Source/PluginProcessor.h
     Source/PluginEditor.h
@@ -90,6 +94,8 @@ set(LATETE_HEADERS
     Source/ui/Knob.h
     Source/ui/ToggleSwitch.h
     Source/ui/Lamp.h
+    Source/ui/PedalboardPanel.h
+    Source/ui/PedalboardButton.h
     Source/ui/MainPanel.h)
 
 #===============================================================================
@@ -100,6 +106,7 @@ juce_add_binary_data(LaTeteAssets
     NAMESPACE   LaTeteAssets
     SOURCES
         Assets/LaTeteSkin.jpg
+        Assets/PedalboardSkin.jpg
         Assets/onctom_logo.png
         Assets/fonts/BarlowCondensed-Medium.ttf
         Assets/fonts/BarlowCondensed-SemiBold.ttf)

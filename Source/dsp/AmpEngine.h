@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Biquad.h"
+#include "Pedalboard.h"
 
 #include <juce_audio_basics/juce_audio_basics.h>
 #include <juce_dsp/juce_dsp.h>
@@ -24,6 +25,7 @@ struct AmpParams
     float masterKnob  = 5.0f;  // 0..10
     bool  bright      = false;
     bool  bypassed    = false;
+    Pedalboard::Params pedals;             // four-pedal board at the amp input
 };
 
 //==============================================================================
@@ -31,14 +33,16 @@ struct AmpParams
 
     Signal flow (all valve stages and tone filters run at 4x the host rate):
 
-      input trim (neutral) -> bright boost -> first valve stage (Gain)
+      input -> pedalboard (Compressor -> Tube Drive -> Modulation -> Delay+Reverb)
+        -> bright boost -> first valve stage (Gain)
         -> interstage coupling -> Bass / Middle / Treble / Contour
         -> driver valve -> Master -> push-pull-inspired output stage
-        -> transformer & speaker voicing -> Output Volume (neutral)
+        -> transformer & speaker voicing
         -> safety waveshaper -> click-free active/bypass crossfade
 
-    Input Volume and Output Volume are clean trims, so they never change how
-    hard the amp is driven or how it sounds; only Gain and Master do that.
+    Input Volume and Output Volume are clean post-chain trims, so they never
+    change how hard the pedalboard or amp is driven or how it sounds; only the
+    pedal controls, Gain and Master shape drive and tone.
 */
 class AmpEngine
 {
@@ -83,6 +87,10 @@ private:
     bool snapNextUpdate = true;
 
     std::unique_ptr<juce::dsp::Oversampling<float>> oversampling;
+
+    // Four-pedal board runs at the host rate ahead of the oversampled core.
+    Pedalboard pedalboard;
+    Pedalboard::Params pedalboardParams;
 
     // Neutral trims and bypass mix run at the host sample rate.
     Smoothed inputTrimSm, outputTrimSm, bypassMixSm;

@@ -46,6 +46,18 @@ inline const juce::Rectangle<float> logoContent { 1212.0f, 618.0f, 116.0f, 119.0
 
 /** Non-transparent bounding box inside the 1024 x 1024 onctom_logo.png. */
 inline const juce::Rectangle<float> logoSampleBounds { 206.0f, 194.0f, 612.0f, 629.0f };
+
+/** Pedalboard overlay floating over the amp cabinet. */
+inline constexpr float pedalboardX = 214.0f;
+inline constexpr float pedalboardY = 120.0f;
+inline constexpr float pedalboardWidth = 916.0f;
+inline constexpr float pedalboardHeight = 515.0f;
+
+/** Bottom-left dock button that opens or closes the pedalboard overlay. */
+inline constexpr float pedalboardButtonX = 104.0f;
+inline constexpr float pedalboardButtonY = 664.0f;
+inline constexpr float pedalboardButtonWidth = 244.0f;
+inline constexpr float pedalboardButtonHeight = 60.0f;
 } // namespace layout
 
 //==============================================================================
@@ -70,6 +82,9 @@ const juce::Image& skinImage();
 
 /** Embedded onctom_logo.png brand mark. */
 const juce::Image& logoImage();
+
+/** Embedded, control-free version of the supplied pedalboard photograph. */
+const juce::Image& pedalboardImage();
 
 /** Draws the brand mark at its designed bottom-right position. */
 void drawBrandLogo (juce::Graphics& g);

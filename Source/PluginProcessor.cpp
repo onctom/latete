@@ -45,6 +45,7 @@ void LaTeteAudioProcessor::cacheRawParameterPointers()
     raw.outputVolume = apvts.getRawParameterValue (ParamID::outputVolume);
     raw.bright       = apvts.getRawParameterValue (ParamID::bright);
     raw.bypass       = apvts.getRawParameterValue (ParamID::bypass);
+    raw.pedalboard.cache (apvts);
 }
 
 dsp::AmpParams LaTeteAudioProcessor::readEngineParams() const
@@ -61,6 +62,7 @@ dsp::AmpParams LaTeteAudioProcessor::readEngineParams() const
     params.masterKnob  = floatValue (raw.master, Defaults::master);
     params.bright      = flagValue (raw.bright, Defaults::bright);
     params.bypassed    = flagValue (raw.bypass, Defaults::bypass);
+    params.pedals      = PedalboardParameters::toParams (raw.pedalboard);
 
     return params;
 }
@@ -121,7 +123,7 @@ const juce::String LaTeteAudioProcessor::getName() const      { return productNa
 bool LaTeteAudioProcessor::acceptsMidi() const                { return false; }
 bool LaTeteAudioProcessor::producesMidi() const               { return false; }
 bool LaTeteAudioProcessor::isMidiEffect() const               { return false; }
-double LaTeteAudioProcessor::getTailLengthSeconds() const     { return 0.1; }
+double LaTeteAudioProcessor::getTailLengthSeconds() const     { return 5.0; }
 
 int LaTeteAudioProcessor::getNumPrograms()                    { return 1; }
 int LaTeteAudioProcessor::getCurrentProgram()                 { return 0; }

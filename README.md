@@ -5,9 +5,13 @@ Eight spun-brass knobs, a Bright switch, an Activate/Bypass toggle and a
 glowing pilot lamp on a brushed dark control panel, sitting in the cabinet of a
 famous classic rock amp head. LaTete is an original JUCE 9 plug-in that pairs
 that vintage look with a warm, valve-driven tone: clear and clean at low Gain,
-crunchy blues-rock at high Gain, and never fizzy, harsh or hard-clipped.
+crunchy blues-rock at high Gain, and never fizzy, harsh or hard-clipped. A
+toggleable four-pedal board — Compressor, Tube Drive, Modulation and combined
+Delay + Reverb — sits ahead of the valve core.
 
 ![LaTete interface](Docs/screenshot.png)
+
+![LaTete pedalboard overlay](Docs/screenshot-pedalboard.png)
 
 | Classic rock crunch | Bright cleans | Bypassed |
 | --- | --- | --- |
@@ -34,6 +38,13 @@ crunchy blues-rock at high Gain, and never fizzy, harsh or hard-clipped.
 - **Drive- and tone-neutral Input Volume / Output Volume trims** – clean
   level trims for DAW gain staging that sit outside the valve core, so they
   never change how hard the amp is driven or how it sounds.
+- **Toggleable pre-amp pedalboard** – click **PEDALBOARD** in the bottom-left
+  dock to open the board over the speaker grille. Each of the four pedals has
+  its own bypassed-by-default stomp switch, amber status LED and three live 3D
+  knobs: **Compressor** (Level, Sens, Attack), **Tube Drive** (Drive, Tone,
+  Level), **Modulation** (Rate, Depth, Mix) and **Delay + Reverb** (Time,
+  Decay, Mix). They run in series ahead of the valve core, and Bypass switches
+  off the entire chain including the pedals.
 - **Final safety limiter** – a soft-knee exponential safety stage after the
   level trims guarantees the output stays below full scale, even with every
   control at maximum.
@@ -101,9 +112,37 @@ troubleshooting:
 | **Bypass** | Active / Bypassed | Active | Up is Active (lamp lit), down is Bypassed (true bypass through the latency-aligned dry path). |
 
 The **Power** lamp glows amber while the amp is Active and goes dark in Bypass.
-Knobs respond to vertical drags and the mouse wheel; double-click a knob to
-reset it to its default. Hovering any control shows its current value in a
-tooltip.
+The **PEDALBOARD** dock button bottom-left opens and closes the pedalboard
+overlay; its amber LED lights while the board is open. Knobs respond to vertical
+drags and the mouse wheel; double-click a knob to reset it to its default.
+Hovering any control shows its current value in a tooltip.
+
+### Pedalboard controls
+
+The pedalboard overlay floats over the cabinet grille and starts closed. Each
+pedal has a chrome footswitch (click to engage or bypass), an amber status LED
+and three 0 – 10 knobs (0.01 step, default 5.0). All pedals start bypassed.
+
+| Pedal | Knob | Range | Default display | What it does |
+| --- | --- | --- | --- | --- |
+| **Compressor** | Comp Level | 0 – 10 | `0.0 dB` | Clean make-up trim after compression. |
+| | Comp Sens | −6 to −48 dB | `-27.0 dB` | Compressor threshold; counter-clockwise is less sensitive. |
+| | Comp Attack | 0.2 – 40 ms | `2.83 ms` | How quickly the 4:1 compressor clamps down. |
+| **Tube Drive** | Drive Gain | ×1 – ×31.6 | `x5.62` | Pre-gain into the asymmetric soft-clipping tube stage. |
+| | Drive Tone | 600 Hz – 6 kHz | `1.90 kHz` | Post-clipping low-pass tone control. |
+| | Drive Level | 0 – 10 | `0.0 dB` | Clean output trim for the drive pedal. |
+| **Modulation** | Mod Rate | 0.05 – 6 Hz | `0.55 Hz` | Speed of the four-stage phaser sweep. |
+| | Mod Depth | 0 – 100% | `50%` | Sweep width of the phaser. |
+| | Mod Mix | 0 – 100% | `50%` | Dry/phaser balance. |
+| **Delay + Reverb** | Delay Time | 20 – 800 ms | `127 ms` | Digital echo time. |
+| | Reverb Decay | 0.2 – 4 s | `894 ms` | Reverb tail length (RT60). |
+| | Delay Mix | 0 – 100% | `50%` | Dry/effect balance. |
+
+The stages run in series in the order Compressor → Tube Drive → Modulation →
+Delay + Reverb, at the amp input ahead of the valve core. Each pedal crossfades
+over 8 ms and resets its state while bypassed, so engaging a delay or reverb
+never repeats stale audio. The pedalboard adds no latency; LaTete reports a 5 s
+tail for reverb and delay decay.
 
 ## Using LaTete in a DAW
 
@@ -116,8 +155,8 @@ tooltip.
 - **LV2 (Linux, optional):** build with the `linux-lv2` preset and copy the
   bundle to `~/.lv2`.
 
-Every control is exposed to host automation, including Bright and the
-Activate/Bypass switch, which is also returned by
+Every control is exposed to host automation, including Bright, Bypass and all
+sixteen pedalboard controls, and the Activate/Bypass switch is returned by
 `AudioProcessor::getBypassParameter()`. LaTete reports its processing latency to
 the host, so it stays sample-aligned in parallel chains. Full details, sound
 recipes and tips are in the [User Guide](Docs/USER-GUIDE.md).
@@ -130,13 +169,17 @@ ctest --preset dev --output-on-failure       # re-run the smoke tests
 ```
 
 The dependency-free smoke tests cover parameter ranges, conversions and
-formatting, APVTS state round-trips, mono/stereo bus support, latency reporting,
-bit-transparent latency-aligned bypass, click-free bypass crossfades, the Gain
-range and harmonic content (clean → crunch, never hard-clipped), the
-drive-neutrality of the Input/Output trims, Master drive and the final safety
-limiter, the tone stack, Contour, Bright and cabinet frequency response,
-stability across sample rates and channel counts, chunk-size invariance,
-channel isolation, and the editor layout, branding and lamp state.
+formatting for all 26 controls including the 16 pedalboard parameters, APVTS
+state round-trips, mono/stereo bus support, latency reporting, bit-transparent
+latency-aligned bypass, click-free bypass crossfades, the Gain range and
+harmonic content (clean → crunch, never hard-clipped), the drive-neutrality of
+the Input/Output trims, Master drive and the final safety limiter, the tone
+stack, Contour, Bright and cabinet frequency response, stability across sample
+rates and channel counts, chunk-size invariance, channel isolation, pedalboard
+DSP (compressor, tube drive, phaser, delay + reverb, bypass wires, engage
+resets, signal order ahead of the valve core and trim neutrality with pedals
+engaged), and the editor layout, branding, lamp state, dock button and live
+pedalboard overlay.
 
 To validate the built VST3 with [pluginval](https://github.com/Tracktion/pluginval):
 
@@ -151,15 +194,21 @@ To regenerate the interface screenshots headlessly (Linux with an X display, or
 ```bash
 DISPLAY=:0 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot.png 1.5
 DISPLAY=:0 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-hot.png 1.25 --hot
+DISPLAY=:0 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-bright.png 1.25 --bright
 DISPLAY=:0 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-bypass.png 1.25 --bypass
+DISPLAY=:0 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-pedalboard.png 1.5 --pedals --engaged
 ```
+
+`--pedals` opens the pedalboard overlay and `--engaged` switches all four
+pedals on with a musical spread of knob positions.
 
 ## Project layout
 
 ```
-Assets/                 Embedded skin, brand logo and Barlow Condensed fonts
-  LaTeteSkin.jpg        Control-free skin derived from the supplied photograph
-  source/               Original supplied amp photograph (provenance)
+Assets/                 Embedded amp/pedalboard skins, brand logo and fonts
+  LaTeteSkin.jpg        Control-free amp skin derived from the supplied photo
+  PedalboardSkin.jpg    Control-free pedalboard skin derived from its photo
+  source/               Original supplied amp and pedalboard photographs
 Docs/                   Build guides, user guide, architecture notes, screenshots
 Scripts/                One-step build scripts for Linux, macOS and Windows
 Source/
@@ -168,11 +217,14 @@ Source/
   Parameters.*          Parameter layout, ranges, conversions and formatting
   Version.h             Product, company and version constants
   dsp/Biquad.h          Double-precision RBJ biquad
+  dsp/Pedalboard.*      Four series pedals: compressor, tube drive, phaser, delay + reverb
   dsp/AmpEngine.*       4x oversampled valve amp core, trims, limiter and bypass
-  ui/                   Theme, brass knob, toggle switch, jewel lamp, main panel
+  ui/                   Theme, brass knob, toggle switch, lamp, pedalboard overlay,
+                        dock button and main panel
 Tests/SmokeTests.cpp    Dependency-free C++ smoke test suite
 Tools/PreviewRender.cpp Off-screen PNG renderer for documentation and CI
-Tools/prepare-skin.py   Reproducible skin cleaning script (optional, needs ffmpeg)
+Tools/prepare-skin.py   Amp skin-cleaning script (optional, needs ffmpeg)
+Tools/prepare-pedalboard-skin.py  Pedalboard skin-cleaning script (optional)
 .github/workflows/      CI: smoke tests, screenshot rendering, release builds
 CMakeLists.txt          Cross-platform build (VST3, Standalone, AU, LV2, tools)
 CMakePresets.json       dev, release, linux-lv2, xcode and windows presets

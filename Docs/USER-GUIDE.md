@@ -3,8 +3,10 @@
 LaTete is a vintage classic rock amp head in plug-in form. Eight knurled brass
 knobs, a Bright switch, an Activate/Bypass toggle and a glowing pilot lamp sit
 on a brushed dark panel inside the photographed cabinet of a famous classic
-rock amp head. This guide explains every control, the signal path and a few
-starting points for dialling in your own tones.
+rock amp head. A **PEDALBOARD** button opens a four-pedal board — Compressor,
+Tube Drive, Modulation and combined Delay + Reverb — floating over the speaker
+grille ahead of the valve core. This guide explains every control, the signal
+path and a few starting points for dialling in your own tones.
 
 ## Installation
 
@@ -40,21 +42,26 @@ The front panel follows the classic amp-head layout, left to right:
 - **Title and brand** – the centred `LaTete Amp` title sits above the knobs
   between two fine amber pinstripes, and the oncTom logo is printed
   bottom-right on the concrete backdrop.
+- **PEDALBOARD button** – dark-glass dock button bottom-left. Click it to open
+  or close the pedalboard overlay; its small amber LED lights while the board is
+  open. The overlay starts closed.
 
 The window is resizable. It keeps a 16:9 aspect ratio and scales smoothly from
 806 × 453 to 2016 × 1134; the default size is 1344 × 756, which shows the
-embedded photograph at its native resolution.
+embedded photographs at their native resolution.
 
 ## Controls
 
-All eight knobs read **0 – 10** with a 0.01 step. The switches are two-state.
+All eight amp knobs and all twelve pedalboard knobs read **0 – 10** with a 0.01
+step. The switches are two-state.
 
 ### Input Volume (0 – 10, default 5.0)
 
 Clean input level trim for DAW gain staging. It is deliberately **neutral**:
-it sits outside the valve core, so it only changes level and never alters how
-hard the amp is driven or how it sounds. Use it to tame a hot interface or to
-leave headroom before an amp sim; use **Gain** when you want more distortion.
+it sits at the end of the chain after the pedalboard and valve core, so it only
+changes level and never alters how hard the amp or pedals are driven or how
+they sound. Use it to tame a hot interface or to leave headroom before an amp
+sim; use **Gain** when you want more distortion.
 
 | Knob | Level |
 | --- | --- |
@@ -66,9 +73,9 @@ leave headroom before an amp sim; use **Gain** when you want more distortion.
 
 The law is piecewise-linear in decibels so the centre detent is exactly 0 dB
 and small movements around unity are easy to make. Because the trim works
-after the valve core, turning Input Volume down does not clean up an overdriven
-amp — it simply makes the already-shaped signal quieter. Turn **Gain** down
-for a cleaner voice.
+after the pedalboard and valve core, turning Input Volume down does not clean
+up an overdriven amp — it simply makes the already-shaped signal quieter. Turn
+**Gain** down for a cleaner voice.
 
 ### Gain (0 – 10, default 4.0)
 
@@ -134,10 +141,10 @@ output keeps extreme settings polite.
 ### Output Volume (0 – 10, default 5.0)
 
 Clean output level trim with the same law as Input Volume: mute at 0, unity at
-5, up to +12 dB at 10. Like Input Volume it sits outside the valve core, so it
-only changes level and never colours the sound. It is applied just before the
-final safety stage, which means a large Output Volume boost is transparent
-until the last stage approaches full scale.
+5, up to +12 dB at 10. Like Input Volume it sits outside the pedalboard and
+valve core, so it only changes level and never colours the sound. It is applied
+just before the final safety stage, which means a large Output Volume boost is
+transparent until the last stage approaches full scale.
 
 ### Bright switch (Off / On, default Off)
 
@@ -151,10 +158,10 @@ classic-rock crunch.
 ### Activate/Bypass switch (default Active)
 
 **Up is Active** (the Power lamp glows amber); **down is Bypassed**. Switching
-crossfades over 8 ms between the amp and a latency-aligned copy of the dry
-input, so there are no clicks or pops and A/B comparisons stay phase-coherent.
-In Bypass the dry signal passes untouched at unity, ignoring the volume trims
-and the limiter.
+crossfades over 8 ms between the complete chain (pedalboard and amp) and a
+latency-aligned copy of the dry input, so there are no clicks or pops and A/B
+comparisons stay phase-coherent. In Bypass the dry signal passes untouched at
+unity, ignoring the pedalboard, the volume trims and the limiter.
 
 LaTete exposes this switch as its host bypass parameter, so generic host bypass
 buttons and automation lanes move the same toggle.
@@ -163,6 +170,38 @@ buttons and automation lanes move the same toggle.
 
 The jewel lamp glows warm amber with a soft spill onto the panel while the amp
 is Active and goes dark when it is Bypassed.
+
+### Pedalboard (PEDALBOARD button)
+
+Click **PEDALBOARD** in the bottom-left dock to float the pedal board over the
+speaker grille. Clicking it again, or the `Close` state on the button, hides the
+board. The pedalboard is inserted at the amp input, directly ahead of the valve
+core (after the input jack and before the Bright shelf and Gain stage). Like
+the amp's Input and Output trims, every pedal is bypassed out of the box.
+
+Each pedal has a chrome footswitch with an amber status LED and three knobs.
+Click a footswitch to engage or bypass that pedal; changes crossfade over 8 ms.
+While a pedal is bypassed its state is cleared, so switching on the delay or
+reverb starts clean rather than replaying old echoes.
+
+| Pedal | Knob | Range | Default display | What it does |
+| --- | --- | --- | --- | --- |
+| **Compressor** | Comp Level | 0 – 10 trim | `0.0 dB` | Make-up level after the compressor. |
+| | Comp Sens | −6 to −48 dB | `-27.0 dB` | Threshold. Turn down for more compression; 0 is −6 dB, 10 is −48 dB. |
+| | Comp Attack | 0.2 – 40 ms | `2.83 ms` | Attack time of the 4:1 compressor (140 ms release). |
+| **Tube Drive** | Drive Gain | ×1 – ×31.6 | `x5.62` | Pre-gain into an asymmetric soft-clipping tube stage. |
+| | Drive Tone | 600 Hz – 6 kHz | `1.90 kHz` | Post-clipping low-pass tone control. |
+| | Drive Level | 0 – 10 trim | `0.0 dB` | Output level trim for the drive pedal. |
+| **Modulation** | Mod Rate | 0.05 – 6 Hz | `0.55 Hz` | Sweep speed of the four-stage phaser. |
+| | Mod Depth | 0 – 100% | `50%` | Sweep width. |
+| | Mod Mix | 0 – 100% | `50%` | Dry/phaser balance; 0% is a clean wire. |
+| **Delay + Reverb** | Delay Time | 20 – 800 ms | `127 ms` | Echo time of the delay (fixed 0.35 feedback). |
+| | Reverb Decay | 0.2 – 4 s | `894 ms` | Reverb tail length (RT60). |
+| | Delay Mix | 0 – 100% | `50%` | Dry/effect balance; 0% is a clean wire. |
+
+All four pedals run in series: Compressor → Tube Drive → Modulation →
+Delay + Reverb. Comp Level and Drive Level at 5.0 are unity (`0.0 dB`); Mod
+Mix and Delay Mix at 5.0 blend 50% dry / 50% effect.
 
 ## Interaction
 
@@ -173,8 +212,9 @@ is Active and goes dark when it is Bypassed.
   (for example `Input Volume: +6.0 dB` or `Bypass: Active`).
 - **Text entry:** in hosts that expose parameter text entry, Input Volume and
   Output Volume also accept strings such as `+6 dB`, `0 dB` or `-inf dB`.
-- **Host automation:** all ten parameters are automatable. Values are smoothed
-  internally, so automation steps and preset changes do not click.
+- **Host automation:** all 26 parameters are automatable — the 10 front-panel
+  controls plus all 16 pedalboard controls. Values are smoothed internally, so
+  automation steps and preset changes do not click.
 
 ## Sound design starting points
 
@@ -187,15 +227,26 @@ is Active and goes dark when it is Bypassed.
 | Lead sustain | 5.0 | 8.5 | 5.5 | 6.0 | 6.0 | 3.0 | 7.0 | 4.5 | Off |
 | Beefy rhythm | 5.0 | 8.0 | 6.5 | 4.5 | 5.5 | 5.0 | 5.5 | 5.0 | Off |
 
+Pedalboard favourites (engage the listed pedals from the overlay):
+
+| Sound | Pedals | Key settings |
+| --- | --- | --- |
+| Country squeeze | Compressor | Comp Sens 3.5, Comp Attack 2.0, Comp Level 6.5 |
+| Blues grit | Tube Drive | Drive Gain 5.5, Drive Tone 5.0, Drive Level 5.0 |
+| Swirling cleans | Modulation | Mod Rate 2.5, Mod Depth 7.0, Mod Mix 6.0 |
+| Arena lead | Delay + Reverb | Delay Time 6.5, Reverb Decay 6.5, Delay Mix 4.5 |
+
 *Note: the **Classic rock crunch** row is the setting used for
-`Docs/screenshot-hot.png`. With very high Gain and hot pickups, lower Output
-Volume if you want more headroom; the safety stage will keep the output bounded
-regardless.*
+`Docs/screenshot-hot.png`. The pedalboard overlay is shown in
+`Docs/screenshot-pedalboard.png`.*
 
 ## How it works
 
 ```
-input ──► 4x upsample ──► Bright shelf (2.4 kHz)
+input ──► pedalboard (Compressor → Tube Drive → Modulation → Delay + Reverb)
+                              │
+                              ▼
+                  ──► 4x upsample ──► Bright shelf (2.4 kHz)
                               │
                               ▼
                          first valve stage ◄── Gain (0 .. +30 dB)
@@ -244,13 +295,18 @@ itself stays allocation-free.
   by the test suite; the amp core runs at four times the host rate.
 - **No MIDI:** LaTete is a pure audio effect; it neither accepts nor produces
   MIDI.
-- **State:** all ten parameters, including Bright and Bypass, are saved with
-  the project through JUCE's XML state format.
+- **State:** all 26 parameters, including Bright, Bypass and the 16 pedalboard
+  controls, are saved with the project through JUCE's XML state format. The
+  pedalboard overlay is a view state and starts closed each time the editor is
+  opened.
+- **Tail:** the reported tail length is 5 seconds so delay and reverb tails ring
+  out naturally when the transport stops or the plug-in is rendered offline.
 - **Denormals:** disabled on the audio thread, so long decays and silent
   passages do not cause CPU spikes.
 - **Safety:** the final waveshaper approaches a 0.97 ceiling asymptotically.
-  Even with every knob at 10, Bright on and an input touching full scale, the
-  output stays finite, free of runaway DC and below full scale.
+  Even with every knob at 10, every pedal engaged, Bright on and an input
+  touching full scale, the output stays finite, free of runaway DC and below
+  full scale.
 
 ## Troubleshooting
 
@@ -261,8 +317,13 @@ that Input Volume is not below 5.
 
 **Turning Input Volume down does not clean up the distortion.**  
 That is by design: Input Volume is a post-core level trim, not a drive control.
-Lower Gain (and Master) to reduce distortion and use Input Volume only for
-level.
+Lower Gain (and Master), the Tube Drive Gain, or Compressor Sens to reduce
+distortion and use Input Volume only for level.
+
+**The pedalboard is not visible.**
+Click **PEDALBOARD** in the bottom-left dock. The overlay is deliberately
+closed when the editor opens and floats over the speaker grille while open.
+Each pedal also starts bypassed, so click its chrome footswitch to switch it on.
 
 **There is no sound when I click the Bypass switch.**  
 Check that the Bypass switch points **up** for Active. In Bypass the Power lamp

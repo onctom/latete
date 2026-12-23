@@ -60,6 +60,17 @@ const juce::Image& logoImage()
     return image;
 }
 
+const juce::Image& pedalboardImage()
+{
+    static const auto image = []
+    {
+        return juce::ImageFileFormat::loadFrom (LaTeteAssets::PedalboardSkin_jpg,
+                                                static_cast<size_t> (LaTeteAssets::PedalboardSkin_jpgSize));
+    }();
+
+    return image;
+}
+
 void drawBrandLogo (juce::Graphics& g)
 {
     const auto& image = logoImage();

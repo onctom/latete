@@ -38,7 +38,8 @@ constexpr float legendWidth = 136.0f;
 
 //==============================================================================
 MainPanel::MainPanel (LaTeteAudioProcessor& processorToControl)
-    : processor (processorToControl)
+    : processor (processorToControl),
+      pedalboardPanel (processorToControl.getValueTreeState())
 {
     auto& state = processor.getValueTreeState();
 
@@ -76,6 +77,13 @@ MainPanel::MainPanel (LaTeteAudioProcessor& processorToControl)
 
     addAndMakeVisible (lamp);
 
+    pedalboardButton = std::make_unique<PedalboardButton>();
+    pedalboardButton->onClick = [this] { setPedalboardOpen (! pedalboardOpen); };
+    addAndMakeVisible (*pedalboardButton);
+
+    addAndMakeVisible (pedalboardPanel);
+    pedalboardPanel.setVisible (false);
+
     state.addParameterListener (ParamID::bypass, this);
     updateLamp();
 }
@@ -84,6 +92,19 @@ MainPanel::~MainPanel()
 {
     processor.getValueTreeState().removeParameterListener (ParamID::bypass, this);
     cancelPendingUpdate();
+}
+
+void MainPanel::setPedalboardOpen (bool shouldBeOpen)
+{
+    pedalboardOpen = shouldBeOpen;
+
+    if (pedalboardButton != nullptr)
+        pedalboardButton->setOpen (shouldBeOpen);
+
+    pedalboardPanel.setVisible (shouldBeOpen);
+
+    if (shouldBeOpen)
+        pedalboardPanel.toFront (false);
 }
 
 void MainPanel::parameterChanged (const juce::String& parameterID, float)
@@ -127,6 +148,19 @@ void MainPanel::resized()
     lamp.setBounds (juce::Rectangle<float> (layout::lampSize, layout::lampSize)
                         .withCentre ({ layout::lampCentreX, layout::lampCentreY })
                         .getSmallestIntegerContainer());
+
+    pedalboardButton->setBounds (juce::Rectangle<float> (layout::pedalboardButtonX,
+                                                         layout::pedalboardButtonY,
+                                                         layout::pedalboardButtonWidth,
+                                                         layout::pedalboardButtonHeight)
+                                     .getSmallestIntegerContainer());
+
+    const auto margin = PedalboardPanel::shadowMargin;
+    pedalboardPanel.setBounds (juce::Rectangle<float> (layout::pedalboardX - margin,
+                                                       layout::pedalboardY - margin,
+                                                       layout::pedalboardWidth + 2.0f * margin,
+                                                       layout::pedalboardHeight + 2.0f * margin)
+                                   .getSmallestIntegerContainer());
 }
 
 //==============================================================================

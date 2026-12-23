@@ -95,6 +95,8 @@ void AmpEngine::prepare (double sampleRate, int maximumBlockSize, int channels)
     for (auto* smoother : { &driveSm, &bassSm, &middleSm, &trebleSm, &contourSm, &masterSm, &brightSm })
         smoother->reset (oversampledRate, 0.025);
 
+    pedalboard.prepare (baseSampleRate, maxBlockSize, numChannels);
+
     prepared = true;
     reset();
 }
@@ -103,6 +105,8 @@ void AmpEngine::reset()
 {
     if (oversampling != nullptr)
         oversampling->reset();
+
+    pedalboard.reset();
 
     brightShelf.reset();
     stage1Coupling.reset();
@@ -153,6 +157,8 @@ void AmpEngine::setParameters (const AmpParams& p)
     update (contourSm, clampKnob (p.contourKnob));
     update (masterSm, Params::masterToGain (p.masterKnob));
     update (brightSm, p.bright ? 1.0f : 0.0f);
+
+    pedalboardParams = p.pedals;
 
     if (snap)
     {
@@ -260,6 +266,10 @@ void AmpEngine::processBaseChunk (juce::AudioBuffer<float>& buffer, int offset, 
         juce::FloatVectorOperations::copy (dryArray[channel],
                                            outArray[channel] + offset,
                                            count);
+
+    // The four-pedal board sits directly ahead of the valve core and runs at
+    // the host rate. With every pedal bypassed it is an exact wire.
+    pedalboard.process (buffer, numChannels, offset, count, pedalboardParams);
 
     // Upsample, run the whole amp at 4x, then downsample in place.
     juce::dsp::AudioBlock<const float> inputBlock (

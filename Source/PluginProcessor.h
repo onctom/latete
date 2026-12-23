@@ -72,6 +72,7 @@ private:
         std::atomic<float>* outputVolume = nullptr;
         std::atomic<float>* bright       = nullptr;
         std::atomic<float>* bypass       = nullptr;
+        PedalboardParameters::RawPointers pedalboard;
     };
 
     void cacheRawParameterPointers();

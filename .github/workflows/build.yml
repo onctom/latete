@@ -49,6 +49,7 @@ jobs:
           xvfb-run -a ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-hot.png 1.25 --hot
           xvfb-run -a ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-bright.png 1.25 --bright
           xvfb-run -a ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-bypass.png 1.25 --bypass
+          xvfb-run -a ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-pedalboard.png 1.5 --pedals --engaged
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
@@ -59,6 +60,7 @@ jobs:
             Docs/screenshot-hot.png
             Docs/screenshot-bright.png
             Docs/screenshot-bypass.png
+            Docs/screenshot-pedalboard.png
           if-no-files-found: error
 
   # Release plug-ins for every supported desktop platform.

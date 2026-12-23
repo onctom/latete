@@ -17,7 +17,8 @@ class Knob : public juce::Slider
 public:
     Knob (const juce::String& displayName,
           double defaultValue,
-          std::function<juce::String (float)> valueFormatter);
+          std::function<juce::String (float)> valueFormatter,
+          float visualScale = 1.0f);
 
     void paint (juce::Graphics& g) override;
     juce::String getTooltip() override;
@@ -34,6 +35,7 @@ private:
 
     juce::String displayName;
     std::function<juce::String (float)> formatValue;
+    float drawScale = 1.0f;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (Knob)
 };

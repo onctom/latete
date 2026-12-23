@@ -162,29 +162,35 @@ pluginval --strictness-level 7 --validate \
 
 ```bash
 DISPLAY=:0 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot.png 1.5
+DISPLAY=:0 ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-pedalboard.png 1.5 --pedals --engaged
 ```
 
 On a headless machine or CI runner:
 
 ```bash
 xvfb-run -a ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot.png 1.5
+xvfb-run -a ./build/dev/LaTetePreview_artefacts/Debug/LaTetePreview Docs/screenshot-pedalboard.png 1.5 --pedals --engaged
 ```
 
-Optional state flags can be appended: `--bright`, `--bypass`, `--hot`. The
-output path is relative to the current working directory.
+Optional state flags can be appended: `--bright`, `--bypass`, `--hot`,
+`--pedals` (opens the pedalboard overlay) and `--engaged` (switches all four
+pedals on with a musical spread of knob values). The output path is relative to
+the current working directory.
 
-## Regenerating the skin (optional)
+## Regenerating the skins (optional)
 
-`Assets/LaTeteSkin.jpg` is committed to the repository and embedded at build
-time, so ffmpeg and Python are **not** needed to build LaTete. If you ever want
-to reproduce the cleaned background from the supplied photograph:
+`Assets/LaTeteSkin.jpg` and `Assets/PedalboardSkin.jpg` are committed to the
+repository and embedded at build time, so ffmpeg and Python are **not** needed
+to build LaTete. If you ever want to reproduce the cleaned backgrounds from the
+supplied photographs:
 
 ```bash
 python3 Tools/prepare-skin.py
+python3 Tools/prepare-pedalboard-skin.py
 ```
 
 This needs Python 3 (standard library only) and `ffmpeg` on `PATH`, and
-rewrites `Assets/LaTeteSkin.jpg` from `Assets/source/LaTete-source.jpg`.
+rewrites the two committed JPEG skins from `Assets/source/`.
 
 ## Troubleshooting
 
